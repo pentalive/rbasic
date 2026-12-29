@@ -1,0 +1,31 @@
+#! /usr/bin/env rbasic
+   cls
+   print "Logistics Chaos "
+   print
+   do
+      input " `r` rate value (0..4) :", r
+   loop while r < 0 or r > 4
+       
+   x = 0.5
+   lines = 20
+
+   do
+      do
+         print using " ### ";lines;
+	 print using " ###.#####";x;
+	 print "|";
+
+         c = x * 50
+	 for c = 1 to (x*50)
+            print " ";
+         next c
+         print "*"
+
+         xp = r * x * (1 - x)
+         x  = xp
+         lines = lines - 1
+       loop while (lines >= 1)
+       input " N more lines? enter N, or zero to exit ",lines
+    loop while lines > 0
+ end
+

@@ -1,0 +1,16 @@
+#! /usr/bin/env rbasic
+x = 1
+y = 1
+t = 0
+DO
+    PRINT x; "   ";
+    t = t + x
+    z = x + y
+    x = y
+    y = z
+LOOP WHILE x < 1000
+print
+print
+print t
+end
+

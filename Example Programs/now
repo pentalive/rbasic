@@ -1,0 +1,3 @@
+#! /usr/bin/env rbasic
+PRINT DATE$;" ";TIME$
+SYSTEM

@@ -1,0 +1,68 @@
+#! /usr/bin/env rbasic
+
+dim shared grid(20,20)
+dim shared hist(10)
+dim shared i, x, y
+
+randomize timer
+
+do
+    cls
+    
+    for i = 0 to 9
+        hist(i) = 0
+    next i
+    hist(0) = 400
+
+    for x = 1 to 20
+       for y = 1 to 20
+          grid(x,y) = 0
+	  locate x+1, y*3
+	  color 1
+	  print 0;
+       next y
+    next x
+
+    x = 1
+    y = 1
+
+    do
+        locate x + 1, y * 3
+        color (grid(x, y) + 1)
+        print grid(x, y); " "
+        x = int(rnd(1) * 20) + 1
+        y = int(rnd(1) * 20) + 1
+        hist(grid(x, y)) = hist(grid(x, y)) - 1
+        grid(x, y) = grid(x, y) + 1
+        locate x + 1, y * 3
+        color (grid(x, y) + 1)
+        print grid(x, y); "<"
+        hist(grid(x, y)) = hist(grid(x, y)) + 1
+        for i = 0 to 9
+            locate i + 5, 63
+            color (i + 1)
+	    print "|";
+            print right$("  " + str$(i), 2);
+	    print "|" ; right$("    " + str$(hist(i)), 3);
+	    print "|"
+        next i
+        locate 16, 63
+        print right$("  " + str$(x), 2); ",";
+	print right$("  " + str$(y), 2); "   "
+	sleep 0.05
+    loop while grid(x, y) < 9
+
+
+    locate 23, 5
+    color 10
+    print "done";
+    do
+        a$ = inkey$
+    loop while a$ = ""
+loop while a$ <> "q"
+print
+print
+system
+
+
+

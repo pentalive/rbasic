@@ -1,0 +1,23 @@
+#! /usr/bin/env rbasic
+'
+' prints a table of distance / time to drop
+' for various heights
+'
+gravity  = 9.8
+multi    = 10
+count    = 1
+print "Step       Distance        Time"
+print "========   =============== ============"
+do
+    fall = sqr(2.0 * multi / gravity)
+'    print right$("        "     + str$(count),8) ;"   ";
+     print using "########   ";count;
+'    print right$("            " + str$(multi),12);"   ";
+     print using "########.#####   ";multi;
+'    print right$("            " + str$(fall) ,12)
+     print using "#####.#####   ";fall
+    multi = multi * 2
+    count = count + 1
+loop while count <= 20
+end
+

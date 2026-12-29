@@ -1,0 +1,26 @@
+#! /usr/bin/env rbasic
+PRINT "Number :";
+DO
+    INPUT ">:", n
+    IF n > 0 THEN
+        f = 2
+        d = 0
+        DO
+            IF (f * f) > n THEN
+                PRINT n; " is prime :";
+                d = 1
+            END IF
+
+            IF d = 0 and (n MOD f) = 0 THEN
+                PRINT n; " = "; f; " * "; n / f; " :";
+                d = 1
+            END IF
+
+            f = f + 1
+        LOOP WHILE d = 0
+    END IF
+LOOP WHILE n > 0
+SYSTEM
+
+
+

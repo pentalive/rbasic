@@ -1,0 +1,19 @@
+#! /usr/bin/env rbasic
+
+CLS
+PRINT  "FizBuz - Counting to 100 and marking 3s and 5s"
+PRINT
+
+FOR i = 1 TO 100
+    c = 0
+    IF i MOD 3 = 0 THEN c = c + 1
+    IF i MOD 5 = 0 THEN c = c + 2
+    IF c = 0 THEN PRINT using " ###### ";i;
+    IF c = 1 THEN PRINT " fiz... ";
+    IF c = 2 THEN PRINT " ...buz ";
+    IF c = 3 THEN PRINT " fizbuz ";
+    IF i mod 10 = 0 then print
+NEXT i
+print
+SYSTEM
+

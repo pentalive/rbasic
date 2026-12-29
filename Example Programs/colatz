@@ -1,0 +1,40 @@
+#! /usr/bin/env rbasic
+CLS
+PRINT "Colatz Conjecture"
+DO
+   INPUT "Starting value :", n
+   IF n > 0 THEN
+      m = n
+      l = n
+      s = 0
+      p = 0
+      DO
+         IF (n MOD 2) = 0 THEN
+            n = n / 2
+         ELSE
+            n = 3 * n + 1
+         END IF
+         s = s + 1
+         IF n > m THEN m = n
+         IF p = 0 AND n < l THEN
+            PRINT
+	    PRINT
+            PRINT "Series fell below "; l; " at step "; s
+            PRINT
+            p = s
+         END IF
+         PRINT RIGHT$("        " + STR$(n), 8);
+      LOOP WHILE n > 1
+      PRINT
+      PRINT
+      PRINT "Initial Value:"; RIGHT$("        " + STR$(l), 8)
+      PRINT "Limit Step   :"; RIGHT$("        " + STR$(p), 8)
+      PRINT "Maximum      :"; RIGHT$("        " + STR$(m), 8)
+      PRINT "Steps        :"; RIGHT$("        " + STR$(s), 8)
+      PRINT
+      PRINT "Enter zero to stop "
+
+   END IF
+LOOP WHILE n > 0
+SYSTEM
+

@@ -1,0 +1,13 @@
+    dim m as integer
+    let m = 68
+    dim x(m) as integer
+    dim y(m) as integer
+
+    for i = 1 to m
+       let r = rnd(1)*10
+       if r > 5 then
+          let x(i) = 0
+       else
+          let x(i) = 1
+       end if
+    next i
