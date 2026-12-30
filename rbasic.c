@@ -1,5 +1,7 @@
 /*
- * RBASIC - a QBasic-flavoured interpreter for Linux, written in C.
+ * RBASIC - Copyright (c) 2026 Ronald Hudson - SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * RBASIC - a structured BASIC interpreter for Linux, written in C.
  *
  * Build:  cc -O2 -o rbasic rbasic.c -lm
  * Usage:  rbasic program.bas [args...]
